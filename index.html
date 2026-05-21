@@ -1,0 +1,1914 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shahin Sabika – MIS Executive & Data Analyst</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --navy: #0a1628;
+        --royal: #1a3a6e;
+        --blue: #2563eb;
+        --cyan: #06b6d4;
+        --white: #ffffff;
+        --muted: #64748b;
+        --light: #cbd5e1;
+        --border: rgba(6, 182, 212, 0.15);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--navy);
+        color: var(--white);
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        padding: 0.9rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(10, 22, 40, 0.95);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        font-weight: bold;
+        color: var(--cyan);
+        letter-spacing: 0.2em;
+        flex-shrink: 0;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.75rem;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--light);
+        text-decoration: none;
+        font-size: 0.82rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--cyan);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+        width: 36px;
+        height: 36px;
+      }
+      .hamburger span {
+        display: block;
+        height: 2px;
+        width: 22px;
+        background: var(--light);
+        border-radius: 2px;
+        transition: all 0.3s ease;
+        transform-origin: center;
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 57px;
+        left: 0;
+        right: 0;
+        z-index: 199;
+        background: rgba(10, 22, 40, 0.98);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 0;
+        transform: translateY(-8px);
+        opacity: 0;
+        transition:
+          transform 0.25s ease,
+          opacity 0.25s ease;
+        pointer-events: none;
+      }
+      .mobile-menu.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: all;
+      }
+      .mobile-menu ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+      }
+      .mobile-menu ul li a {
+        display: block;
+        padding: 0.85rem 1.5rem;
+        color: var(--light);
+        text-decoration: none;
+        font-size: 0.92rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        transition:
+          color 0.2s,
+          background 0.2s;
+      }
+      .mobile-menu ul li a:hover {
+        color: var(--cyan);
+        background: rgba(6, 182, 212, 0.05);
+      }
+
+      #progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        background: var(--cyan);
+        z-index: 300;
+        transition: width 0.1s;
+        pointer-events: none;
+      }
+
+      /* ── HERO ── */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        padding: 7rem 1.25rem 4rem;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 65% 30%,
+            rgba(37, 99, 235, 0.18),
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 50% 40% at 20% 80%,
+            rgba(6, 182, 212, 0.1),
+            transparent 60%
+          ),
+          var(--navy);
+      }
+      .grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        pointer-events: none;
+      }
+      .orb1 {
+        width: 400px;
+        height: 400px;
+        top: -120px;
+        right: -120px;
+        background: rgba(37, 99, 235, 0.12);
+      }
+      .orb2 {
+        width: 280px;
+        height: 280px;
+        bottom: -60px;
+        left: 0;
+        background: rgba(6, 182, 212, 0.08);
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 860px;
+        width: 100%;
+      }
+      .hero-tag {
+        display: inline-block;
+        padding: 0.3rem 0.9rem;
+        border: 1px solid var(--border);
+        border-radius: 2rem;
+        font-size: 0.75rem;
+        color: var(--cyan);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 1.25rem;
+      }
+      .hero-name {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.2rem, 8vw, 5rem);
+        font-weight: 700;
+        line-height: 1.05;
+        margin-bottom: 0.9rem;
+      }
+      .hero-name span {
+        color: var(--cyan);
+      }
+      .cursor {
+        animation: blink 0.7s infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+      .hero-role {
+        font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+        color: var(--light);
+        margin-bottom: 0.4rem;
+        min-height: 1.6rem;
+      }
+      #typed {
+        color: var(--cyan);
+        font-weight: 600;
+      }
+      .hero-tagline {
+        font-size: clamp(0.88rem, 2vw, 1.05rem);
+        color: var(--muted);
+        margin: 0.9rem auto 2rem;
+        max-width: 500px;
+        line-height: 1.75;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        padding: 0.75rem 1.75rem;
+        background: var(--blue);
+        color: #fff;
+        border: none;
+        border-radius: 0.5rem;
+        font-size: 0.88rem;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+      }
+      .btn-outline {
+        padding: 0.75rem 1.75rem;
+        background: transparent;
+        color: var(--cyan);
+        border: 1px solid var(--cyan);
+        border-radius: 0.5rem;
+        font-size: 0.88rem;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-outline:hover {
+        background: rgba(6, 182, 212, 0.08);
+        transform: translateY(-1px);
+      }
+      .hero-stats {
+        display: flex;
+        gap: clamp(1rem, 4vw, 3rem);
+        justify-content: center;
+        margin-top: 3.5rem;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-num {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.6rem, 4vw, 2.2rem);
+        font-weight: 700;
+        color: var(--cyan);
+      }
+      .stat-label {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-top: 0.2rem;
+      }
+
+      /* ── SECTIONS ── */
+      section {
+        padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 2rem);
+      }
+      .section-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .section-tag {
+        font-size: 0.72rem;
+        color: var(--cyan);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 0.6rem;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.6rem, 4vw, 2.6rem);
+        font-weight: 700;
+        margin-bottom: 0.9rem;
+        line-height: 1.2;
+      }
+      .section-line {
+        width: 44px;
+        height: 2px;
+        background: var(--cyan);
+        margin-bottom: 2rem;
+      }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: all 0.6s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── ABOUT ── */
+      #about {
+        background: linear-gradient(180deg, var(--navy), rgba(15, 34, 68, 0.6));
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5rem;
+        align-items: start;
+      }
+      .about-text p {
+        color: var(--light);
+        line-height: 1.8;
+        font-size: 0.93rem;
+        margin-bottom: 0.9rem;
+      }
+      .about-metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.85rem;
+        margin-top: 1.75rem;
+      }
+      .metric-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 1.1rem;
+        text-align: center;
+      }
+      .metric-num {
+        font-family: "Playfair Display", serif;
+        font-size: 1.65rem;
+        color: var(--cyan);
+        font-weight: 700;
+      }
+      .metric-lbl {
+        font-size: 0.7rem;
+        color: var(--muted);
+        margin-top: 0.25rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .skill-bar-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        margin-bottom: 0.85rem;
+      }
+      .skill-bar-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+      }
+      .skill-bar-track {
+        height: 4px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .skill-bar-fill {
+        height: 100%;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--blue), var(--cyan));
+        transition: width 1.2s ease;
+      }
+
+      /* ── SKILLS — premium icon cards ── */
+      #skills {
+        background: var(--navy);
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+        gap: 0.9rem;
+      }
+      .skill-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.85rem;
+        padding: 1.25rem 1rem;
+        text-align: center;
+        transition: all 0.28s;
+        cursor: default;
+        position: relative;
+        overflow: hidden;
+      }
+      .skill-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 0.85rem;
+        background: radial-gradient(
+          circle at 50% 0%,
+          rgba(6, 182, 212, 0.08),
+          transparent 65%
+        );
+        opacity: 0;
+        transition: opacity 0.28s;
+      }
+      .skill-card:hover {
+        border-color: rgba(6, 182, 212, 0.42);
+        transform: translateY(-4px);
+      }
+      .skill-card:hover::before {
+        opacity: 1;
+      }
+      .skill-icon-wrap {
+        width: 44px;
+        height: 44px;
+        border-radius: 0.6rem;
+        background: rgba(6, 182, 212, 0.08);
+        border: 1px solid rgba(6, 182, 212, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.85rem;
+        transition:
+          background 0.28s,
+          border-color 0.28s;
+      }
+      .skill-card:hover .skill-icon-wrap {
+        background: rgba(6, 182, 212, 0.16);
+        border-color: rgba(6, 182, 212, 0.4);
+      }
+      .skill-icon-wrap i {
+        font-size: 20px;
+        color: var(--cyan);
+      }
+      .skill-name {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--light);
+        line-height: 1.3;
+      }
+      .skill-level {
+        display: inline-block;
+        margin-top: 0.45rem;
+        font-size: 0.68rem;
+        color: var(--cyan);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        padding: 0.15rem 0.5rem;
+        background: rgba(6, 182, 212, 0.07);
+        border-radius: 2rem;
+      }
+
+      /* ── EXPERIENCE ── */
+      #experience {
+        background: linear-gradient(
+          180deg,
+          var(--navy),
+          rgba(26, 58, 110, 0.2)
+        );
+      }
+      .timeline {
+        position: relative;
+        padding-left: 1.5rem;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(180deg, var(--cyan), transparent);
+      }
+      .timeline-item {
+        position: relative;
+        padding-left: 1.75rem;
+        margin-bottom: 2.5rem;
+      }
+      .timeline-dot {
+        position: absolute;
+        left: -1.9rem;
+        top: 0.35rem;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--cyan);
+        border: 2px solid var(--navy);
+        box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+      }
+      .exp-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.85rem;
+        padding: 1.5rem;
+        transition: border-color 0.2s;
+      }
+      .exp-card:hover {
+        border-color: rgba(6, 182, 212, 0.3);
+      }
+      .exp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 0.65rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .exp-title {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--white);
+      }
+      .exp-company {
+        color: var(--cyan);
+        font-size: 0.82rem;
+        margin-top: 0.2rem;
+      }
+      .exp-date {
+        font-size: 0.75rem;
+        color: var(--muted);
+        padding: 0.22rem 0.65rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 2rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .exp-bullets {
+        list-style: none;
+        margin-top: 0.85rem;
+      }
+      .exp-bullets li {
+        font-size: 0.84rem;
+        color: var(--light);
+        padding: 0.3rem 0 0.3rem 1rem;
+        position: relative;
+        line-height: 1.6;
+      }
+      .exp-bullets li::before {
+        content: "▸";
+        position: absolute;
+        left: 0;
+        color: var(--cyan);
+        font-size: 0.68rem;
+        top: 0.35rem;
+      }
+      .exp-kpis {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 0.85rem;
+      }
+      .kpi-badge {
+        padding: 0.2rem 0.65rem;
+        background: rgba(6, 182, 212, 0.08);
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        border-radius: 2rem;
+        font-size: 0.72rem;
+        color: var(--cyan);
+      }
+
+      /* ── PROJECTS ── */
+      #projects {
+        background: var(--navy);
+      }
+      .project-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        overflow: hidden;
+        transition: all 0.25s;
+      }
+      .project-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(6, 182, 212, 0.35);
+      }
+      .project-visual {
+        background: linear-gradient(
+          135deg,
+          rgba(37, 99, 235, 0.2),
+          rgba(6, 182, 212, 0.15)
+        );
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .chart-bar-demo {
+        display: flex;
+        gap: 7px;
+        align-items: flex-end;
+        padding: 0.75rem;
+      }
+      .db {
+        width: 16px;
+        border-radius: 3px 3px 0 0;
+        background: var(--cyan);
+        opacity: 0.7;
+        animation: grow 0.8s ease both;
+      }
+      @keyframes grow {
+        from {
+          transform: scaleY(0);
+          transform-origin: bottom;
+        }
+        to {
+          transform: scaleY(1);
+          transform-origin: bottom;
+        }
+      }
+      .project-body {
+        padding: 1.35rem;
+      }
+      .project-tag {
+        font-size: 0.7rem;
+        color: var(--cyan);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.45rem;
+      }
+      .project-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-bottom: 0.65rem;
+      }
+      .project-desc {
+        font-size: 0.84rem;
+        color: var(--light);
+        line-height: 1.7;
+      }
+      .project-outcomes {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 0.85rem;
+      }
+      .outcome {
+        padding: 0.18rem 0.6rem;
+        background: rgba(37, 99, 235, 0.12);
+        border: 1px solid rgba(37, 99, 235, 0.25);
+        border-radius: 2rem;
+        font-size: 0.72rem;
+        color: #93c5fd;
+      }
+
+      /* ── DASHBOARD ── */
+      #dashboard {
+        background: linear-gradient(180deg, var(--navy), rgba(15, 34, 68, 0.5));
+      }
+      .dash-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.85rem;
+      }
+      .dash-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.85rem;
+        padding: 1.1rem;
+      }
+      .dash-num {
+        font-family: "Playfair Display", serif;
+        font-size: 1.75rem;
+        color: var(--white);
+        margin: 0.35rem 0;
+      }
+      .dash-sub {
+        font-size: 0.72rem;
+        color: var(--cyan);
+      }
+      .dash-lbl {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+      }
+      .mini-chart {
+        display: flex;
+        gap: 3px;
+        align-items: flex-end;
+        height: 34px;
+        margin-top: 0.65rem;
+      }
+      .mini-bar {
+        flex: 1;
+        border-radius: 2px 2px 0 0;
+        background: rgba(6, 182, 212, 0.3);
+      }
+      .mini-bar.hi {
+        background: var(--cyan);
+      }
+      .dash-wide {
+        grid-column: span 2;
+      }
+      .q-bars {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-end;
+        height: 70px;
+        margin-top: 0.65rem;
+      }
+      .q-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .q-bar {
+        flex: 1;
+        border-radius: 3px 3px 0 0;
+      }
+      .q-label {
+        font-size: 0.65rem;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 0.3rem;
+      }
+
+      /* ── EDUCATION — premium icon cards ── */
+      #education {
+        background: var(--navy);
+      }
+      .edu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 1rem;
+      }
+      .edu-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.85rem;
+        padding: 1.4rem;
+        transition: all 0.28s;
+        display: flex;
+        flex-direction: column;
+      }
+      .edu-card:hover {
+        border-color: rgba(6, 182, 212, 0.35);
+        transform: translateY(-3px);
+      }
+      .edu-icon-wrap {
+        width: 46px;
+        height: 46px;
+        border-radius: 0.65rem;
+        background: rgba(6, 182, 212, 0.08);
+        border: 1px solid rgba(6, 182, 212, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.9rem;
+        transition: all 0.28s;
+      }
+      .edu-card:hover .edu-icon-wrap {
+        background: rgba(6, 182, 212, 0.16);
+        border-color: rgba(6, 182, 212, 0.4);
+      }
+      .edu-icon-wrap i {
+        font-size: 22px;
+        color: var(--cyan);
+      }
+      .edu-degree {
+        font-weight: 600;
+        font-size: 0.93rem;
+        margin-bottom: 0.25rem;
+        color: var(--white);
+      }
+      .edu-school {
+        font-size: 0.8rem;
+        color: var(--cyan);
+        line-height: 1.4;
+      }
+      .edu-detail {
+        font-size: 0.77rem;
+        color: var(--muted);
+        margin-top: 0.45rem;
+      }
+      .edu-badge {
+        display: inline-block;
+        margin-top: auto;
+        padding-top: 0.75rem;
+        align-self: flex-start;
+      }
+      .edu-badge span {
+        padding: 0.18rem 0.6rem;
+        background: rgba(6, 182, 212, 0.08);
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        border-radius: 2rem;
+        font-size: 0.72rem;
+        color: var(--cyan);
+      }
+
+      /* ── CONTACT — premium icon cards ── */
+      #contact {
+        background: linear-gradient(
+          180deg,
+          rgba(26, 58, 110, 0.15),
+          var(--navy)
+        );
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+        align-items: start;
+      }
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.15rem;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        transition: all 0.25s;
+      }
+      .contact-item:hover {
+        border-color: rgba(6, 182, 212, 0.35);
+        background: rgba(6, 182, 212, 0.04);
+      }
+      .contact-icon-wrap {
+        width: 40px;
+        height: 40px;
+        border-radius: 0.55rem;
+        flex-shrink: 0;
+        background: rgba(6, 182, 212, 0.1);
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s;
+      }
+      .contact-item:hover .contact-icon-wrap {
+        background: rgba(6, 182, 212, 0.2);
+        border-color: rgba(6, 182, 212, 0.45);
+      }
+      .contact-icon-wrap i {
+        font-size: 18px;
+        color: var(--cyan);
+      }
+      .contact-label {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .contact-val {
+        font-size: 0.88rem;
+        color: var(--light);
+        margin-top: 0.12rem;
+      }
+      .contact-form {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1.75rem;
+      }
+      .form-group {
+        margin-bottom: 1.1rem;
+      }
+      .form-label {
+        font-size: 0.77rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        display: block;
+        margin-bottom: 0.45rem;
+      }
+      .form-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 0.5rem;
+        padding: 0.7rem 0.9rem;
+        color: var(--white);
+        font-size: 0.88rem;
+        font-family: "DM Sans", sans-serif;
+        transition: border-color 0.2s;
+        outline: none;
+      }
+      .form-input:focus {
+        border-color: var(--cyan);
+      }
+      .form-input::placeholder {
+        color: var(--muted);
+      }
+      textarea.form-input {
+        resize: vertical;
+        min-height: 110px;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: rgba(0, 0, 0, 0.3);
+        border-top: 1px solid var(--border);
+        text-align: center;
+        padding: 1.75rem 1rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        .about-grid,
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+        .dash-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .dash-wide {
+          grid-column: span 2;
+        }
+      }
+      @media (max-width: 640px) {
+        .nav-links {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .mobile-menu {
+          display: block;
+        }
+        nav {
+          padding: 0.8rem 1rem;
+        }
+        #hero {
+          padding: 6rem 1rem 3rem;
+        }
+        .hero-stats {
+          gap: 1.25rem;
+        }
+        .stat-item {
+          min-width: 70px;
+        }
+        .about-metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+        .skills-grid {
+          grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        }
+        .exp-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .exp-date {
+          align-self: flex-start;
+        }
+        .dash-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .dash-wide {
+          grid-column: span 2;
+        }
+        .edu-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 400px) {
+        .hero-btns {
+          flex-direction: column;
+          align-items: center;
+        }
+        .btn-primary,
+        .btn-outline {
+          width: 100%;
+          text-align: center;
+        }
+        .about-metrics,
+        .edu-grid {
+          grid-template-columns: 1fr;
+        }
+        .dash-grid {
+          grid-template-columns: 1fr;
+        }
+        .dash-wide {
+          grid-column: span 1;
+        }
+        .hero-stats {
+          gap: 1rem;
+        }
+        .stat-item {
+          min-width: 60px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="progress"></div>
+
+    <nav>
+      <div class="nav-logo">SS</div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button
+        class="hamburger"
+        id="hamburger"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#skills" class="mobile-link">Skills</a></li>
+        <li><a href="#experience" class="mobile-link">Experience</a></li>
+        <li><a href="#projects" class="mobile-link">Projects</a></li>
+        <li><a href="#education" class="mobile-link">Education</a></li>
+        <li><a href="#contact" class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-bg"></div>
+      <div class="grid-overlay"></div>
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="hero-content">
+        <div class="hero-tag">Chennai, India · Open to Opportunities</div>
+        <h1 class="hero-name">Shahin <span>Sabika</span></h1>
+        <p class="hero-role">
+          <span id="typed"></span><span class="cursor">|</span>
+        </p>
+        <p class="hero-tagline">
+          Transforming business data into actionable insights — one dashboard at
+          a time.
+        </p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Contact Me</a>
+          <a
+            href="https://www.linkedin.com/in/shahin-sabikaa853a8217"
+            target="_blank"
+            class="btn-outline"
+            >LinkedIn ↗</a
+          >
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num" data-target="4">0</div>
+            <div class="stat-label">Years Exp.</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="3">0</div>
+            <div class="stat-label">Companies</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="32">0</div>
+            <div class="stat-label">KPIs Built</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="99">0</div>
+            <div class="stat-label">% Accuracy</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-inner">
+        <div class="about-grid fade-in">
+          <div>
+            <div class="section-tag">Professional Summary</div>
+            <h2 class="section-title">
+              Data at the Core.<br />Decisions at the Front.
+            </h2>
+            <div class="section-line"></div>
+            <div class="about-text">
+              <p>
+                Detail-oriented MIS Executive and Sales Support Specialist with
+                4 years of experience spanning educational institutions and
+                corporate manufacturing environments.
+              </p>
+              <p>
+                Proficient in Power BI, Advanced Excel, SAP, and ERP systems —
+                consistently delivering dashboards, automated reports, and
+                cross-functional insights that drive strategic decisions.
+              </p>
+              <p>
+                Multilingual (English, Arabic, Tamil) with a track record of
+                building KPI frameworks, Balanced Scorecards, and interactive
+                analytics tools from scratch.
+              </p>
+            </div>
+            <div class="about-metrics">
+              <div class="metric-card">
+                <div class="metric-num">20%</div>
+                <div class="metric-lbl">Forecast Accuracy</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-num">25%</div>
+                <div class="metric-lbl">Faster Response</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-num">18%</div>
+                <div class="metric-lbl">Call Efficiency</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-num">15%</div>
+                <div class="metric-lbl">Targets Exceeded</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="section-tag" style="margin-bottom: 0.75rem">
+              Core Competencies
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top">
+                <span>Power BI & Dashboards</span
+                ><span style="color: var(--cyan)">92%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" style="width: 0" data-w="92%"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top">
+                <span>Advanced Excel & Power Query</span
+                ><span style="color: var(--cyan)">90%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" style="width: 0" data-w="90%"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top">
+                <span>MIS Reporting</span
+                ><span style="color: var(--cyan)">88%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" style="width: 0" data-w="88%"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top">
+                <span>SQL & Data Analytics</span
+                ><span style="color: var(--cyan)">78%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" style="width: 0" data-w="78%"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top">
+                <span>ERP / SAP Systems</span
+                ><span style="color: var(--cyan)">82%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" style="width: 0" data-w="82%"></div>
+              </div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top">
+                <span>Sales Analysis</span
+                ><span style="color: var(--cyan)">85%</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" style="width: 0" data-w="85%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-inner fade-in">
+        <div class="section-tag">Technical Arsenal</div>
+        <h2 class="section-title">Skills & Tools</h2>
+        <div class="section-line"></div>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-icon-wrap">
+              <i class="ti ti-chart-bar" aria-hidden="true"></i>
+            </div>
+            <div class="skill-name">Power BI</div>
+            <div class="skill-level">Advanced</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap">
+              <i class="ti ti-table" aria-hidden="true"></i>
+            </div>
+            <div class="skill-name">Advanced Excel</div>
+            <div class="skill-level">Expert</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap">
+              <i class="ti ti-filter" aria-hidden="true"></i>
+            </div>
+            <div class="skill-name">Power Query</div>
+            <div class="skill-level">Advanced</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap">
+              <i class="ti ti-database" aria-hidden="true"></i>
+            </div>
+            <div class="skill-name">SQL</div>
+            <div class="skill-level">Intermediate</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap">
+              <i class="ti ti-settings" aria-hidden="true"></i>
+            </div>
+            <div class="skill-name">ERP Systems</div>
+            <div class="skill-level">Advanced</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap">
+              <i class="ti ti-building-factory-2" aria-hidden="true"></i>
+            </div>
+            <div class="skill-name">SAP</div>
+            <div class="skill-level">Proficient</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap">
+              <i class="ti ti-report-analytics" aria-hidden="true"></i>
+            </div>
+            <div class="skill-name">MIS Reporting</div>
+            <div class="skill-level">Expert</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap">
+              <i class="ti ti-target" aria-hidden="true"></i>
+            </div>
+            <div class="skill-name">KPI Tracking</div>
+            <div class="skill-level">Expert</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap">
+              <i class="ti ti-trending-up" aria-hidden="true"></i>
+            </div>
+            <div class="skill-name">Sales Analytics</div>
+            <div class="skill-level">Advanced</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap">
+              <i class="ti ti-receipt" aria-hidden="true"></i>
+            </div>
+            <div class="skill-name">Tally Prime</div>
+            <div class="skill-level">Proficient</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap">
+              <i class="ti ti-presentation" aria-hidden="true"></i>
+            </div>
+            <div class="skill-name">Presentations</div>
+            <div class="skill-level">Expert</div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon-wrap">
+              <i class="ti ti-brand-python" aria-hidden="true"></i>
+            </div>
+            <div class="skill-name">Python</div>
+            <div class="skill-level">Learning</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-inner">
+        <div class="section-tag">Career Journey</div>
+        <h2 class="section-title">Work Experience</h2>
+        <div class="section-line"></div>
+        <div class="timeline">
+          <div class="timeline-item fade-in">
+            <div class="timeline-dot"></div>
+            <div class="exp-card">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-title">MIS Executive</div>
+                  <div class="exp-company">
+                    Equitas Development Initiatives Trust
+                  </div>
+                </div>
+                <div class="exp-date">Jul 2024 – Feb 2026</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>
+                  Developed interactive Power BI academic dashboard providing
+                  real-time KPI insights across 8 schools
+                </li>
+                <li>
+                  Built automated Balanced Scorecard in Excel with 32 KPI
+                  metrics, streamlining performance monitoring
+                </li>
+                <li>
+                  Managed student ERP records ensuring 100% data integrity
+                  across academic systems
+                </li>
+                <li>
+                  Prepared quarterly board-level presentations covering
+                  academics, finance, events, and branding
+                </li>
+              </ul>
+              <div class="exp-kpis">
+                <span class="kpi-badge">Power BI</span
+                ><span class="kpi-badge">Excel Automation</span
+                ><span class="kpi-badge">ERP</span
+                ><span class="kpi-badge">32 KPIs</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item fade-in">
+            <div class="timeline-dot"></div>
+            <div class="exp-card">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-title">Sales Support Executive</div>
+                  <div class="exp-company">Tata BlueScope Steel</div>
+                </div>
+                <div class="exp-date">Mar 2023 – Apr 2024</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>
+                  Built Power BI dashboards for raw material inventory
+                  management and KPI tracking
+                </li>
+                <li>
+                  Tracked Annual Business Plan vs. actual sales enabling
+                  precision performance evaluation
+                </li>
+                <li>
+                  Compiled monthly regional reports: shipment plans, order
+                  backlogs, lost order analysis
+                </li>
+                <li>
+                  Managed NSPRF approval workflows maintaining pricing
+                  compliance and profitability
+                </li>
+              </ul>
+              <div class="exp-kpis">
+                <span class="kpi-badge">Power BI</span
+                ><span class="kpi-badge">Order Management</span
+                ><span class="kpi-badge">ABP Tracking</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item fade-in">
+            <div class="timeline-dot"></div>
+            <div class="exp-card">
+              <div class="exp-header">
+                <div>
+                  <div class="exp-title">Sales Support Executive</div>
+                  <div class="exp-company">IMIS Pharmaceutical</div>
+                </div>
+                <div class="exp-date">Jun 2021 – Jul 2022</div>
+              </div>
+              <ul class="exp-bullets">
+                <li>
+                  Improved forecast accuracy by 20% through dynamic Excel models
+                  analyzing sales KPIs
+                </li>
+                <li>
+                  Created DCR Power BI dashboard boosting medical rep call
+                  efficiency by 18%
+                </li>
+                <li>
+                  Achieved 99% data accuracy consolidating raw sales from
+                  multiple sources
+                </li>
+                <li>
+                  Drove 12% revenue growth — 1,000+ doctor calls per quarter
+                </li>
+              </ul>
+              <div class="exp-kpis">
+                <span class="kpi-badge">+20% Accuracy</span
+                ><span class="kpi-badge">+18% Efficiency</span
+                ><span class="kpi-badge">+12% Revenue</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-inner fade-in">
+        <div class="section-tag">Featured Work</div>
+        <h2 class="section-title">Projects</h2>
+        <div class="section-line"></div>
+        <div class="project-card">
+          <div class="project-visual">
+            <div class="chart-bar-demo">
+              <div class="db" style="height: 36px; animation-delay: 0.1s"></div>
+              <div
+                class="db"
+                style="height: 62px; background: #3b82f6; animation-delay: 0.2s"
+              ></div>
+              <div class="db" style="height: 50px; animation-delay: 0.3s"></div>
+              <div
+                class="db"
+                style="height: 84px; background: #2563eb; animation-delay: 0.4s"
+              ></div>
+              <div class="db" style="height: 60px; animation-delay: 0.5s"></div>
+              <div
+                class="db"
+                style="
+                  height: 105px;
+                  background: #0ea5e9;
+                  animation-delay: 0.6s;
+                "
+              ></div>
+              <div class="db" style="height: 75px; animation-delay: 0.7s"></div>
+              <div
+                class="db"
+                style="
+                  height: 120px;
+                  background: #06b6d4;
+                  animation-delay: 0.8s;
+                "
+              ></div>
+            </div>
+            <div
+              style="
+                position: absolute;
+                top: 0.75rem;
+                right: 1rem;
+                font-size: 0.72rem;
+                color: var(--cyan);
+                background: rgba(6, 182, 212, 0.1);
+                border: 1px solid rgba(6, 182, 212, 0.2);
+                padding: 0.22rem 0.65rem;
+                border-radius: 2rem;
+              "
+            >
+              Health Analytics
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tag">Data Analytics · Healthcare</div>
+            <h3 class="project-title">
+              Health & Nutrition Analysis — Proven Results
+            </h3>
+            <p class="project-desc">
+              Analyzed blood test reports to evaluate health improvements before
+              and after a structured nutritional intervention. Measured patient
+              health status shifts from critical/high risk to low risk across 33
+              retested patients, quantifying the impact of daily nutritious
+              meals on key health markers.
+            </p>
+            <div class="project-outcomes">
+              <span class="outcome">33 patients retested</span>
+              <span class="outcome">Risk reduction tracked</span>
+              <span class="outcome">Before/after analysis</span>
+              <span class="outcome">KPI reporting</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+      <div class="section-inner fade-in">
+        <div class="section-tag">Business Intelligence</div>
+        <h2 class="section-title">Dashboard Showcase</h2>
+        <div class="section-line"></div>
+        <div class="dash-grid">
+          <div class="dash-card">
+            <div class="dash-lbl">Total Orders</div>
+            <div class="dash-num">8,420</div>
+            <div class="dash-sub">↑ 14% vs last quarter</div>
+            <div class="mini-chart">
+              <div class="mini-bar" style="height: 40%"></div>
+              <div class="mini-bar" style="height: 55%"></div>
+              <div class="mini-bar" style="height: 45%"></div>
+              <div class="mini-bar" style="height: 70%"></div>
+              <div class="mini-bar" style="height: 60%"></div>
+              <div class="mini-bar hi" style="height: 90%"></div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-lbl">Data Accuracy</div>
+            <div class="dash-num">99%</div>
+            <div class="dash-sub">Cross-source validation</div>
+            <div
+              style="
+                margin-top: 0.65rem;
+                height: 5px;
+                background: rgba(255, 255, 255, 0.06);
+                border-radius: 4px;
+              "
+            >
+              <div
+                style="
+                  height: 100%;
+                  width: 99%;
+                  background: linear-gradient(90deg, var(--blue), var(--cyan));
+                  border-radius: 4px;
+                "
+              ></div>
+            </div>
+          </div>
+          <div class="dash-card dash-wide">
+            <div class="dash-lbl" style="margin-bottom: 0.5rem">
+              Regional Sales (Illustrative)
+            </div>
+            <div class="q-bars">
+              <div class="q-wrap">
+                <div
+                  class="q-bar"
+                  style="height: 45px; background: rgba(37, 99, 235, 0.5)"
+                ></div>
+                <div class="q-label">Q1</div>
+              </div>
+              <div class="q-wrap">
+                <div
+                  class="q-bar"
+                  style="height: 60px; background: rgba(37, 99, 235, 0.65)"
+                ></div>
+                <div class="q-label">Q2</div>
+              </div>
+              <div class="q-wrap">
+                <div
+                  class="q-bar"
+                  style="height: 52px; background: rgba(6, 182, 212, 0.6)"
+                ></div>
+                <div class="q-label">Q3</div>
+              </div>
+              <div class="q-wrap">
+                <div
+                  class="q-bar"
+                  style="height: 70px; background: var(--cyan)"
+                ></div>
+                <div class="q-label">Q4</div>
+              </div>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-lbl">KPIs Automated</div>
+            <div class="dash-num">32+</div>
+            <div class="dash-sub">Balanced Scorecard</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-lbl">Revenue Impact</div>
+            <div class="dash-num">+12%</div>
+            <div class="dash-sub">Data-driven engagement</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-lbl">Schools Covered</div>
+            <div class="dash-num">8</div>
+            <div class="dash-sub">Centralized MIS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-inner fade-in">
+        <div class="section-tag">Academic Background</div>
+        <h2 class="section-title">Education & Certifications</h2>
+        <div class="section-line"></div>
+        <div class="edu-grid">
+          <div class="edu-card">
+            <div class="edu-icon-wrap">
+              <i class="ti ti-school" aria-hidden="true"></i>
+            </div>
+            <div class="edu-degree">B.Com – Commerce</div>
+            <div class="edu-school">
+              University of Madras · St. Anne's College
+            </div>
+            <div class="edu-detail">Graduated 2019</div>
+            <div class="edu-badge"><span>Degree</span></div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon-wrap">
+              <i class="ti ti-chart-dots" aria-hidden="true"></i>
+            </div>
+            <div class="edu-degree">Data Analytics Certification</div>
+            <div class="edu-school">Python · SQL · Power BI · Tableau</div>
+            <div class="edu-detail">In Progress – 2025</div>
+            <div class="edu-badge"><span>In Progress</span></div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon-wrap">
+              <i class="ti ti-award" aria-hidden="true"></i>
+            </div>
+            <div class="edu-degree">12th Standard</div>
+            <div class="edu-school">Tamil Nadu State Board</div>
+            <div class="edu-detail">Marks: 95 – 99.9%</div>
+            <div class="edu-badge"><span>Distinction</span></div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-icon-wrap">
+              <i class="ti ti-medal" aria-hidden="true"></i>
+            </div>
+            <div class="edu-degree">10th Standard</div>
+            <div class="edu-school">Tamil Nadu State Board</div>
+            <div class="edu-detail">Marks: 95 – 99.9%</div>
+            <div class="edu-badge"><span>Distinction</span></div>
+          </div>
+        </div>
+        <div
+          style="
+            margin-top: 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 0.85rem;
+            padding: 1.35rem;
+          "
+        >
+          <div class="section-tag">Workshops & Languages</div>
+          <div
+            style="
+              display: flex;
+              gap: 0.6rem;
+              flex-wrap: wrap;
+              margin-top: 0.65rem;
+            "
+          >
+            <span class="kpi-badge">Data Analytics Bootcamp</span>
+            <span class="kpi-badge">Finance for Non-Finance</span>
+            <span class="kpi-badge">English · Arabic · Tamil</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-inner fade-in">
+        <div class="section-tag">Get in Touch</div>
+        <h2 class="section-title">Contact</h2>
+        <div class="section-line"></div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon-wrap">
+                <i class="ti ti-mail" aria-hidden="true"></i>
+              </div>
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-val">shahinsabika3@gmail.com</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon-wrap">
+                <i class="ti ti-phone" aria-hidden="true"></i>
+              </div>
+              <div>
+                <div class="contact-label">Phone</div>
+                <div class="contact-val">+91 8681023591</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon-wrap">
+                <i class="ti ti-map-pin" aria-hidden="true"></i>
+              </div>
+              <div>
+                <div class="contact-label">Location</div>
+                <div class="contact-val">Chennai, Tamil Nadu, India</div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon-wrap">
+                <i class="ti ti-brand-linkedin" aria-hidden="true"></i>
+              </div>
+              <div>
+                <div class="contact-label">LinkedIn</div>
+                <div class="contact-val">
+                  <a
+                    href="https://www.linkedin.com/in/shahin-sabikaa853a8217"
+                    target="_blank"
+                    style="color: var(--cyan); text-decoration: none"
+                    >View Profile ↗</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form">
+            <div class="form-group">
+              <label class="form-label">Your Name</label>
+              <input class="form-input" type="text" placeholder="Jane Smith" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input
+                class="form-input"
+                type="email"
+                placeholder="jane@company.com"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea
+                class="form-input"
+                placeholder="Hi Shahin, I'd love to connect..."
+              ></textarea>
+            </div>
+            <button class="btn-primary" style="width: 100%; text-align: center">
+              Send Message
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        © <span id="currentYear"></span> Shahin Sabika · MIS Executive & Data
+        Analyst · Chennai, India
+      </p>
+      <p style="margin-top: 0.4rem; color: rgba(100, 116, 139, 0.5)">
+        "Transforming business data into actionable insights."
+      </p>
+    </footer>
+
+    <script>
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+    </script>
+
+    <script>
+      const roles = [
+        "MIS Executive",
+        "Data Analyst",
+        "Power BI Developer",
+        "Sales Support Specialist",
+      ];
+      let ri = 0,
+        ci = 0,
+        del = false;
+      function type() {
+        const el = document.getElementById("typed");
+        const cur = roles[ri];
+        if (!del) {
+          el.textContent = cur.slice(0, ci + 1);
+          ci++;
+          if (ci === cur.length) {
+            del = true;
+            setTimeout(type, 1600);
+            return;
+          }
+        } else {
+          el.textContent = cur.slice(0, ci - 1);
+          ci--;
+          if (ci === 0) {
+            del = false;
+            ri = (ri + 1) % roles.length;
+          }
+        }
+        setTimeout(type, del ? 60 : 100);
+      }
+      type();
+
+      window.addEventListener("scroll", () => {
+        const p =
+          (window.scrollY / (document.body.scrollHeight - window.innerHeight)) *
+          100;
+        document.getElementById("progress").style.width = p + "%";
+      });
+
+      function animateCounters() {
+        document.querySelectorAll("[data-target]").forEach((el) => {
+          const target = +el.dataset.target;
+          let cur = 0;
+          const step = target / 60;
+          const t = setInterval(() => {
+            cur = Math.min(cur + step, target);
+            el.textContent = Math.floor(cur) + (target === 99 ? "%" : "+");
+            if (cur >= target) clearInterval(t);
+          }, 20);
+        });
+      }
+      function animateBars() {
+        document.querySelectorAll(".skill-bar-fill").forEach((el) => {
+          el.style.width = el.dataset.w;
+        });
+      }
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              if (e.target.querySelector("[data-target]")) animateCounters();
+              if (e.target.querySelector(".skill-bar-fill")) animateBars();
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll(".fade-in").forEach((el) => obs.observe(el));
+      setTimeout(() => {
+        animateCounters();
+        animateBars();
+      }, 500);
+
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      hamburger.addEventListener("click", () => {
+        const open = hamburger.classList.toggle("open");
+        mobileMenu.classList.toggle("open", open);
+        hamburger.setAttribute("aria-expanded", open);
+      });
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          hamburger.classList.remove("open");
+          mobileMenu.classList.remove("open");
+          hamburger.setAttribute("aria-expanded", "false");
+        });
+      });
+      document.addEventListener("click", (e) => {
+        if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+          hamburger.classList.remove("open");
+          mobileMenu.classList.remove("open");
+          hamburger.setAttribute("aria-expanded", "false");
+        }
+      });
+    </script>
+  </body>
+</html>
